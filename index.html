@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Camera Gear Trade-In & Resale Quote Comparator</title>
+  <title>Camera Gear Quote Comparator</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -16,9 +16,8 @@
       --accent-hover: #0ea5e9;
       --green: #22c55e;
       --green-bg: rgba(34, 197, 94, 0.14);
-      --amber: #f59e0b;
       --red: #ef4444;
-      --radius: 10px;
+      --radius: 12px;
     }
 
     * { box-sizing: border-box; }
@@ -28,61 +27,46 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding: 24px;
+      padding: 16px;
     }
 
-    .container {
-      max-width: 1440px;
-      margin: 0 auto;
-    }
+    .container { max-width: 960px; margin: 0 auto; }
 
     header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 20px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
-    h1 {
-      margin: 0;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    h1 { margin: 0; font-size: 1.35rem; font-weight: 700; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
 
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
-    .controls-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr auto;
-      gap: 12px;
+    .row-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       align-items: end;
     }
 
-    @media (max-width: 820px) {
-      .controls-grid { grid-template-columns: 1fr; }
-    }
+    .grow { flex: 1 1 220px; }
 
     label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
@@ -95,166 +79,125 @@
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 9px 12px;
-      border-radius: 7px;
-      font-size: 0.9rem;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
     }
 
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
 
     button {
       background: var(--accent);
       color: #082f49;
       border: none;
-      padding: 10px 16px;
-      border-radius: 7px;
+      padding: 11px 16px;
+      border-radius: 8px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: background 0.15s ease;
       white-space: nowrap;
     }
-
     button:hover { background: var(--accent-hover); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-
     button.secondary {
       background: var(--panel-alt);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    button.secondary:hover { background: #334155; }
-
     button.danger {
       background: transparent;
       color: var(--red);
       border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 6px 10px;
+      padding: 7px 11px;
       font-size: 0.8rem;
     }
-    button.danger:hover { background: rgba(239, 68, 68, 0.12); }
 
-    .dropzone {
-      border: 2px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.06);
-    }
-
-    .dropzone p { margin: 6px 0; }
-    .dropzone .hint { color: var(--muted); font-size: 0.85rem; }
-
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+    .capture-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
       margin-top: 14px;
-      font-size: 0.88rem;
+    }
+
+    .status-text {
+      margin-top: 12px;
+      font-size: 0.85rem;
       color: var(--muted);
+    }
+
+    .key-badge {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 0.75rem;
+      color: var(--green);
+      font-weight: 600;
     }
 
     .summary-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .stat-box {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 16px;
+      padding: 12px;
     }
 
     .stat-box .stat-label {
-      font-size: 0.76rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
       color: var(--muted);
     }
 
     .stat-box .stat-value {
-      font-size: 1.35rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .stat-box.highlight {
       border-color: rgba(34, 197, 94, 0.5);
-      background: linear-gradient(180deg, rgba(34, 197, 94, 0.12), var(--panel));
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.14), var(--panel));
     }
-
     .stat-box.highlight .stat-value { color: var(--green); }
 
-    .table-wrap {
-      overflow-x: auto;
+    .gear-card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 1180px;
-    }
-
-    th, td {
-      padding: 12px 12px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: top;
-      font-size: 0.88rem;
-    }
-
-    th {
-      background: var(--panel-alt);
-      color: var(--muted);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-weight: 700;
+    .gear-header {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
     }
 
     .thumb {
-      width: 68px;
-      height: 68px;
+      width: 72px;
+      height: 72px;
       object-fit: cover;
-      border-radius: 6px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
-      display: block;
-    }
-
-    .item-title-input {
-      font-weight: 700;
-      margin-bottom: 6px;
+      flex-shrink: 0;
     }
 
     .meta-row {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
       align-items: center;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .badge {
-      display: inline-block;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 600;
@@ -264,41 +207,39 @@
     }
 
     .notes-text {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
       margin-top: 6px;
     }
 
-    .quote-cell {
-      width: 132px;
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .quote-box {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
     }
 
     .quote-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 5px 8px;
-      margin-bottom: 6px;
-      border-radius: 6px;
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
+      display: block;
+      text-align: center;
       color: var(--accent);
       text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 600;
-      transition: all 0.15s ease;
-    }
-
-    .quote-link:hover {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
     .quote-input {
       text-align: right;
-      font-variant-numeric: tabular-nums;
       padding: 7px 8px !important;
+      font-size: 0.9rem !important;
     }
 
     .quote-input.best-offer {
@@ -308,49 +249,44 @@
       font-weight: 700;
     }
 
-    .best-cell {
-      width: 130px;
-      font-variant-numeric: tabular-nums;
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
 
-    .best-amount {
-      font-size: 1.05rem;
+    .best-badge {
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--green);
-    }
-
-    .best-vendor {
-      font-size: 0.78rem;
-      color: var(--muted);
     }
 
     .toast {
       position: fixed;
       bottom: 20px;
-      right: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
       background: #0f172a;
       color: var(--text);
       border: 1px solid var(--accent);
       padding: 10px 16px;
       border-radius: 8px;
-      font-size: 0.86rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      font-size: 0.85rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
       opacity: 0;
-      transform: translateY(10px);
       pointer-events: none;
       transition: all 0.2s ease;
       z-index: 999;
+      text-align: center;
+      max-width: 90vw;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateY(0);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--muted);
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
@@ -358,145 +294,118 @@
   <div class="container">
     <header>
       <div>
-        <h1>Camera Gear Quote Comparator</h1>
-        <p class="subtitle">Scan gear photos with Gemini, auto-copy model names, and compare payouts across MPB, KEH, B&amp;H, Adorama &amp; eBay Sold.</p>
+        <h1>Camera Gear Quotes</h1>
+        <p class="subtitle">Scan gear, auto-copy model names, compare MPB, KEH, B&amp;H, Adorama &amp; eBay.</p>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="secondary" id="addManualBtn">+ Add Item Manually</button>
-        <button class="secondary" id="exportCsvBtn">Export CSV</button>
-        <button class="danger" id="clearAllBtn">Clear All</button>
+      <div style="display:flex; gap:8px;">
+        <button class="secondary" id="addManualBtn">+ Manual</button>
+        <button class="secondary" id="exportCsvBtn">CSV</button>
+        <button class="danger" id="clearAllBtn">Clear</button>
       </div>
     </header>
 
-    <!-- API Key & Model Config -->
     <div class="card">
-      <div class="controls-grid">
-        <div>
-          <label for="apiKeyInput">Google AI Studio Gemini API Key (Stored Locally in Browser)</label>
-          <input type="password" id="apiKeyInput" placeholder="AIzaSy..." autocomplete="off" />
+      <div class="row-stack">
+        <div class="grow">
+          <label for="apiKeyInput">Gemini API Key <span id="keySavedBadge" class="key-badge"></span></label>
+          <input type="password" id="apiKeyInput" placeholder="Paste AIzaSy... key here" autocomplete="off" />
         </div>
-        <div>
-          <label for="modelSelect">Gemini Vision Model</label>
+        <div style="min-width:170px;">
+          <label for="modelSelect">Model</label>
           <select id="modelSelect">
-            <option value="gemini-4-hydrogen">gemini-4-hydrogen (Fast / Recommended)</option>
-            <option value="gemini-4-neon">gemini-4-neon (Higher Reasoning)</option>
-            <option value="gemini-3-flash">gemini-3-flash (Fallback)</option>
+            <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+            <option value="gemini-4-neon">gemini-4-neon</option>
+            <option value="gemini-3-flash">gemini-3-flash</option>
           </select>
         </div>
         <div>
-          <button id="saveKeyBtn">Save Key</button>
+          <button type="button" id="saveKeyBtn">Save Key</button>
         </div>
       </div>
 
-      <div style="margin-top: 16px;">
-        <div class="dropzone" id="dropzone">
-          <input type="file" id="fileInput" accept="image/*" multiple hidden />
-          <p><strong>Drop camera gear photos here</strong> or click to select files</p>
-          <p class="hint">Supports multiple photos at once (bodies, lenses, cages, mics, strobes). Tip: Clicking any retailer quote link below automatically copies the item's model name to your clipboard so you can paste it right into their quote box.</p>
-        </div>
+      <div class="capture-actions">
+        <button type="button" id="cameraBtn">Take Photo</button>
+        <button type="button" class="secondary" id="galleryBtn">Upload Photos</button>
       </div>
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
+      <input type="file" id="fileInput" accept="image/*" multiple hidden />
 
-      <div class="status-bar">
-        <span id="statusText">Ready. Paste your free Gemini API key above and drop photos to begin.</span>
-        <span>Tip: Enter quotes as numbers (e.g., <code>1250</code>) to highlight the highest payout per item.</span>
-      </div>
+      <div class="status-text" id="statusText">Ready. Save your Gemini API key above, then take or upload gear photos.</div>
     </div>
 
-    <!-- Totals Strip -->
-    <div class="summary-strip" id="summaryStrip">
+    <div class="summary-strip">
       <div class="stat-box">
-        <div class="stat-label">Items Tracked</div>
+        <div class="stat-label">Items</div>
         <div class="stat-value" id="statCount">0</div>
       </div>
       <div class="stat-box highlight">
-        <div class="stat-label">Max Combined Payout</div>
+        <div class="stat-label">Max Payout</div>
         <div class="stat-value" id="statMaxTotal">$0</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">MPB Total</div>
+        <div class="stat-label">MPB</div>
         <div class="stat-value" id="statMpb">$0</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">KEH Total</div>
+        <div class="stat-label">KEH</div>
         <div class="stat-value" id="statKeh">$0</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">B&amp;H Total</div>
+        <div class="stat-label">B&amp;H</div>
         <div class="stat-value" id="statBh">$0</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Adorama Total</div>
+        <div class="stat-label">Adorama</div>
         <div class="stat-value" id="statAdorama">$0</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">eBay Net (~86.7%)</div>
+        <div class="stat-label">eBay Net</div>
         <div class="stat-value" id="statEbay">$0</div>
       </div>
     </div>
 
-    <!-- Comparison Table -->
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th style="width:84px;">Photo</th>
-            <th style="min-width:260px;">Gear Details &amp; Condition</th>
-            <th class="quote-cell">MPB</th>
-            <th class="quote-cell">KEH</th>
-            <th class="quote-cell">B&amp;H</th>
-            <th class="quote-cell">Adorama</th>
-            <th class="quote-cell">eBay Sold (Net)</th>
-            <th class="best-cell">Best Offer</th>
-            <th style="width:70px;"></th>
-          </tr>
-        </thead>
-        <tbody id="gearTableBody"></tbody>
-      </table>
-      <div class="empty-state" id="emptyState">
-        No gear scanned yet. Upload photos above or click <strong>+ Add Item Manually</strong>.
-      </div>
-    </div>
+    <div id="gearList"></div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "camera_gear_comparator_v1";
+    const STORAGE_KEY = "camera_gear_comparator_v2";
     const API_KEY_STORAGE = "gemini_api_key_local";
     const MODEL_STORAGE = "gemini_model_local";
+    const memoryFallback = {};
+
+    function safeGet(k) {
+      try {
+        return window.localStorage.getItem(k);
+      } catch (e) {
+        return memoryFallback[k] || null;
+      }
+    }
+
+    function safeSet(k, v) {
+      memoryFallback[k] = v;
+      try {
+        window.localStorage.setItem(k, v);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
 
     let items = [];
 
     const apiKeyInput = document.getElementById("apiKeyInput");
     const modelSelect = document.getElementById("modelSelect");
     const saveKeyBtn = document.getElementById("saveKeyBtn");
-    const dropzone = document.getElementById("dropzone");
+    const keySavedBadge = document.getElementById("keySavedBadge");
+    const cameraBtn = document.getElementById("cameraBtn");
+    const galleryBtn = document.getElementById("galleryBtn");
+    const cameraInput = document.getElementById("cameraInput");
     const fileInput = document.getElementById("fileInput");
     const statusText = document.getElementById("statusText");
-    const gearTableBody = document.getElementById("gearTableBody");
-    const emptyState = document.getElementById("emptyState");
+    const gearList = document.getElementById("gearList");
     const toastEl = document.getElementById("toast");
-
-    // Load saved settings & items
-    function init() {
-      const savedKey = localStorage.getItem(API_KEY_STORAGE);
-      if (savedKey) apiKeyInput.value = savedKey;
-
-      const savedModel = localStorage.getItem(MODEL_STORAGE);
-      if (savedModel) modelSelect.value = savedModel;
-
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) items = JSON.parse(raw);
-      } catch (e) {
-        console.error("Failed to parse saved items:", e);
-      }
-      render();
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    }
 
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -505,34 +414,56 @@
       showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
     }
 
+    function init() {
+      const savedKey = safeGet(API_KEY_STORAGE);
+      if (savedKey) {
+        apiKeyInput.value = savedKey;
+        keySavedBadge.textContent = "Saved";
+      }
+      const savedModel = safeGet(MODEL_STORAGE);
+      if (savedModel) modelSelect.value = savedModel;
+
+      try {
+        const raw = safeGet(STORAGE_KEY);
+        if (raw) items = JSON.parse(raw);
+      } catch (e) {}
+      render();
+    }
+
+    function saveState() {
+      safeSet(STORAGE_KEY, JSON.stringify(items));
+    }
+
     saveKeyBtn.addEventListener("click", () => {
-      localStorage.setItem(API_KEY_STORAGE, apiKeyInput.value.trim());
-      localStorage.setItem(MODEL_STORAGE, modelSelect.value);
-      showToast("API key & model saved locally in browser.");
+      const val = apiKeyInput.value.trim();
+      if (!val) {
+        showToast("Paste your Gemini API key first.");
+        apiKeyInput.focus();
+        return;
+      }
+      const persisted = safeSet(API_KEY_STORAGE, val);
+      safeSet(MODEL_STORAGE, modelSelect.value);
+      keySavedBadge.textContent = persisted ? "Saved" : "Session Only";
+      statusText.textContent = persisted
+        ? "API key saved in this browser. Tap Take Photo or Upload Photos to scan gear."
+        : "API key active for this session (browser storage is restricted).";
+      showToast(persisted ? "API key saved!" : "API key active for this session!");
     });
 
-    modelSelect.addEventListener("change", () => {
-      localStorage.setItem(MODEL_STORAGE, modelSelect.value);
+    modelSelect.addEventListener("change", () => safeSet(MODEL_STORAGE, modelSelect.value));
+    cameraBtn.addEventListener("click", () => cameraInput.click());
+    galleryBtn.addEventListener("click", () => fileInput.click());
+
+    cameraInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files.length) handleFiles(e.target.files);
+      cameraInput.value = "";
     });
 
-    // Drag & drop + file picker handlers
-    dropzone.addEventListener("click", () => fileInput.click());
-    dropzone.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      dropzone.classList.add("dragover");
-    });
-    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
-    dropzone.addEventListener("drop", (e) => {
-      e.preventDefault();
-      dropzone.classList.remove("dragover");
-      if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
-    });
     fileInput.addEventListener("change", (e) => {
-      if (e.target.files?.length) handleFiles(e.target.files);
+      if (e.target.files && e.target.files.length) handleFiles(e.target.files);
       fileInput.value = "";
     });
 
-    // Resize image in-browser for fast API uploads & small localStorage thumbnails
     function processImageFile(file, maxDim = 1024, thumbDim = 160) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -541,16 +472,13 @@
           const img = new Image();
           img.onerror = reject;
           img.onload = () => {
-            // API payload image
             const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
             const canvas = document.createElement("canvas");
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
             canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            const apiDataUrl = canvas.toDataURL("image/jpeg", 0.85);
-            const base64 = apiDataUrl.split(",")[1];
+            const base64 = canvas.toDataURL("image/jpeg", 0.85).split(",")[1];
 
-            // Compact thumbnail for localStorage
             const tScale = Math.min(1, thumbDim / Math.max(img.width, img.height));
             const tCanvas = document.createElement("canvas");
             tCanvas.width = Math.round(img.width * tScale);
@@ -569,25 +497,21 @@
     async function handleFiles(fileList) {
       const apiKey = apiKeyInput.value.trim();
       if (!apiKey) {
-        alert("Please paste your Google AI Studio Gemini API key first.");
+        showToast("Please enter your Gemini API key first.");
         apiKeyInput.focus();
         return;
       }
-      localStorage.setItem(API_KEY_STORAGE, apiKey);
+      safeSet(API_KEY_STORAGE, apiKey);
 
       const files = Array.from(fileList).filter((f) => f.type.startsWith("image/"));
-      if (!files.length) return;
-
       for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        statusText.textContent = `Scanning image ${i + 1} of ${files.length}: ${file.name}...`;
+        statusText.textContent = `Scanning photo ${i + 1} of ${files.length}...`;
         try {
-          const { base64, mimeType, thumbDataUrl } = await processImageFile(file);
+          const { base64, mimeType, thumbDataUrl } = await processImageFile(files[i]);
           const detectedList = await analyzeGearWithGemini(apiKey, modelSelect.value, base64, mimeType);
-
           detectedList.forEach((gear) => {
             items.unshift({
-              id: crypto.randomUUID(),
+              id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 7),
               thumb: thumbDataUrl,
               name: gear.full_model_name || "Unknown Gear",
               category: gear.category || "Camera Gear",
@@ -601,32 +525,28 @@
           saveState();
           render();
         } catch (err) {
-          console.error(err);
-          statusText.textContent = `Error scanning ${file.name}: ${err.message}`;
-          alert(`Failed to scan ${file.name}:\n${err.message}`);
+          statusText.textContent = `Error: ${err.message}`;
+          alert(`Scan failed:\n${err.message}`);
         }
       }
-      statusText.textContent = `Finished scanning ${files.length} photo(s). Click any retailer button to copy the model name & open their quote portal.`;
+      statusText.textContent = "Scan complete. Tap any retailer link to copy the model name & check quotes.";
     }
 
     async function analyzeGearWithGemini(apiKey, model, base64Image, mimeType) {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-
+      const endpoint = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(model)}:generateContent`;
       const prompt = `Identify every distinct camera body, lens, cinema rig, microphone, monitor, or lighting unit visible in this photo that a photographer/videographer could sell or trade in.
-Be exact with brand, full model designation, mount type, and focal length/aperture (e.g. "Nikon Z7 II", "Nikon NIKKOR Z 24-70mm f/2.8 S", "DJI Mic 2").
-Assess visible cosmetic condition conservatively using standard used-gear grades ("Like New", "Excellent", "Good", "Well Used").
-List visible included accessories (caps, lens hood, battery, charger, box, cage) and note any visible scuffs or missing caps.`;
+Be exact with brand, full model designation, mount type, and focal length/aperture.
+Assess visible cosmetic condition conservatively ("Like New", "Excellent", "Good", "Well Used").
+List visible included accessories and note any visible scuffs or missing caps.`;
 
       const payload = {
-        contents: [
-          {
-            role: "user",
-            parts: [
-              { text: prompt },
-              { inline_data: { mime_type: mimeType, data: base64Image } }
-            ]
-          }
-        ],
+        contents: [{
+          role: "user",
+          parts: [
+            { text: prompt },
+            { inline_data: { mime_type: mimeType, data: base64Image } }
+          ]
+        }],
         generationConfig: {
           temperature: 0.1,
           responseMimeType: "application/json",
@@ -637,20 +557,216 @@ List visible included accessories (caps, lens hood, battery, charger, box, cage)
               properties: {
                 full_model_name: { type: "STRING" },
                 category: { type: "STRING" },
-                condition_grade: {
-                  type: "STRING",
-                  enum: ["Like New", "Excellent", "Good", "Well Used"]
-                },
+                condition_grade: { type: "STRING", enum: ["Like New", "Excellent", "Good", "Well Used"] },
                 detected_accessories: { type: "STRING" },
                 estimated_used_retail_usd: { type: "NUMBER" },
                 inspection_notes: { type: "STRING" }
               },
-              required: [
-                "full_model_name",
-                "category",
-                "condition_grade",
-                "detected_accessories",
-                "estimated_used_retail_usd",
-                "inspection_notes"
-              ]
-    
+              required: ["full_model_name", "category", "condition_grade", "detected_accessories", "estimated_used_retail_usd", "inspection_notes"]
+            }
+          }
+        }
+      };
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) throw new Error("Empty response from Gemini.");
+      return JSON.parse(rawText);
+    }
+
+    function getRetailerUrl(vendor, modelName) {
+      const q = encodeURIComponent(modelName.trim());
+      if (vendor === "mpb") return "[https://www.mpb.com/en-us/sell-or-trade](https://www.mpb.com/en-us/sell-or-trade)";
+      if (vendor === "keh") return "[https://www.keh.com/sell](https://www.keh.com/sell)";
+      if (vendor === "bh") return "[https://www.bhphotovideo.com/find/trade-in.jsp](https://www.bhphotovideo.com/find/trade-in.jsp)";
+      if (vendor === "adorama") return "[https://www.adorama.com/sell-your-used-gear](https://www.adorama.com/sell-your-used-gear)";
+      if (vendor === "ebay") return `[https://www.ebay.com/sch/i.html?_nkw=$](https://www.ebay.com/sch/i.html?_nkw=$){q}&LH_Sold=1&LH_Complete=1`;
+      return "#";
+    }
+
+    function getBestOffer(item) {
+      const entries = [
+        { key: "mpb", label: "MPB", val: parseFloat(item.quotes.mpb) || 0 },
+        { key: "keh", label: "KEH", val: parseFloat(item.quotes.keh) || 0 },
+        { key: "bh", label: "B&H", val: parseFloat(item.quotes.bh) || 0 },
+        { key: "adorama", label: "Adorama", val: parseFloat(item.quotes.adorama) || 0 },
+        { key: "ebay", label: "eBay Net", val: parseFloat(item.quotes.ebay) || 0 }
+      ];
+      let best = { key: null, label: "—", val: 0 };
+      for (const e of entries) if (e.val > best.val) best = e;
+      return best;
+    }
+
+    function formatMoney(n) {
+      return "$" + Math.round(n).toLocaleString("en-US");
+    }
+
+    function updateSummary() {
+      let maxTotal = 0, mpb = 0, keh = 0, bh = 0, ado = 0, ebay = 0;
+      items.forEach((it) => {
+        const v1 = parseFloat(it.quotes.mpb) || 0;
+        const v2 = parseFloat(it.quotes.keh) || 0;
+        const v3 = parseFloat(it.quotes.bh) || 0;
+        const v4 = parseFloat(it.quotes.adorama) || 0;
+        const v5 = parseFloat(it.quotes.ebay) || 0;
+        mpb += v1; keh += v2; bh += v3; ado += v4; ebay += v5;
+        maxTotal += Math.max(v1, v2, v3, v4, v5);
+      });
+      document.getElementById("statCount").textContent = items.length;
+      document.getElementById("statMaxTotal").textContent = formatMoney(maxTotal);
+      document.getElementById("statMpb").textContent = formatMoney(mpb);
+      document.getElementById("statKeh").textContent = formatMoney(keh);
+      document.getElementById("statBh").textContent = formatMoney(bh);
+      document.getElementById("statAdorama").textContent = formatMoney(ado);
+      document.getElementById("statEbay").textContent = formatMoney(ebay);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      gearList.innerHTML = "";
+      if (!items.length) {
+        gearList.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No items yet. Tap <strong>Take Photo</strong> or <strong>Upload Photos</strong> above.</div>`;
+        updateSummary();
+        return;
+      }
+
+      items.forEach((item) => {
+        const best = getBestOffer(item);
+        const card = document.createElement("div");
+        card.className = "gear-card";
+        const estHint = item.estUsedRetail
+          ? `Est. used retail ~$${Math.round(item.estUsedRetail)} (trade-in ~$${Math.round(item.estUsedRetail * 0.55)}–$${Math.round(item.estUsedRetail * 0.65)})`
+          : "";
+
+        card.innerHTML = `
+          <div class="gear-header">
+            ${item.thumb ? `<img class="thumb" src="${item.thumb}" alt="Gear" />` : `<div class="thumb" style="display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.75rem;">No Photo</div>`}
+            <div style="flex:1;">
+              <input type="text" value="${escapeHtml(item.name)}" data-field="name" style="font-weight:700;" />
+              <div class="meta-row">
+                <select data-field="condition" style="width:auto;padding:5px 8px;font-size:0.82rem;">
+                  ${["Like New", "Excellent", "Good", "Well Used"].map((g) => `<option value="${g}" ${item.condition === g ? "selected" : ""}>${g}</option>`).join("")}
+                </select>
+                <span class="badge">${escapeHtml(item.category)}</span>
+              </div>
+              <div class="notes-text"><strong>Accessories:</strong> ${escapeHtml(item.accessories)}</div>
+              ${item.notes ? `<div class="notes-text">${escapeHtml(item.notes)}</div>` : ""}
+              ${estHint ? `<div class="notes-text" style="color:var(--accent);">${estHint}</div>` : ""}
+            </div>
+          </div>
+
+          <div class="quotes-grid">
+            ${renderQuoteBox(item, "mpb", "MPB ↗", best.key === "mpb")}
+            ${renderQuoteBox(item, "keh", "KEH ↗", best.key === "keh")}
+            ${renderQuoteBox(item, "bh", "B&H ↗", best.key === "bh")}
+            ${renderQuoteBox(item, "adorama", "Adorama ↗", best.key === "adorama")}
+            ${renderQuoteBox(item, "ebay", "eBay Sold ↗", best.key === "ebay")}
+          </div>
+
+          <div class="card-footer">
+            <div class="best-badge">Best: ${best.val > 0 ? `${formatMoney(best.val)} (${best.label})` : "Enter quotes"}</div>
+            <button type="button" class="danger" data-action="delete">Remove</button>
+          </div>
+        `;
+
+        card.querySelector('[data-field="name"]').addEventListener("input", (e) => {
+          item.name = e.target.value;
+          saveState();
+        });
+        card.querySelector('[data-field="condition"]').addEventListener("change", (e) => {
+          item.condition = e.target.value;
+          saveState();
+        });
+        card.querySelectorAll("[data-quote]").forEach((inp) => {
+          inp.addEventListener("input", (e) => {
+            item.quotes[e.target.getAttribute("data-quote")] = e.target.value;
+            saveState();
+            const b = getBestOffer(item);
+            card.querySelectorAll("[data-quote]").forEach((el) => {
+              el.classList.toggle("best-offer", b.key === el.getAttribute("data-quote") && b.val > 0);
+            });
+            card.querySelector(".best-badge").textContent = `Best: ${b.val > 0 ? `${formatMoney(b.val)} (${b.label})` : "Enter quotes"}`;
+            updateSummary();
+          });
+        });
+        card.querySelectorAll("[data-vendor-label]").forEach((a) => {
+          a.addEventListener("click", () => {
+            if (navigator.clipboard && item.name) {
+              navigator.clipboard.writeText(item.name).catch(() => {});
+              showToast(`Copied "${item.name}" — paste into ${a.getAttribute("data-vendor-label")}`);
+            }
+          });
+        });
+        card.querySelector('[data-action="delete"]').addEventListener("click", () => {
+          items = items.filter((x) => x.id !== item.id);
+          saveState();
+          render();
+        });
+
+        gearList.appendChild(card);
+      });
+      updateSummary();
+    }
+
+    function renderQuoteBox(item, key, label, isBest) {
+      return `
+        <div class="quote-box">
+          <a class="quote-link" href="${getRetailerUrl(key, item.name)}" target="_blank" rel="noopener noreferrer" data-vendor-label="${label.replace(" ↗", "")}">${label}</a>
+          <input type="number" inputmode="numeric" step="1" min="0" placeholder="$0" class="quote-input ${isBest ? "best-offer" : ""}" data-quote="${key}" value="${escapeHtml(item.quotes[key] || "")}" />
+        </div>
+      `;
+    }
+
+    document.getElementById("addManualBtn").addEventListener("click", () => {
+      items.unshift({
+        id: String(Date.now()),
+        thumb: "",
+        name: "Nikon Z7 II",
+        category: "Mirrorless Body",
+        condition: "Excellent",
+        accessories: "Body cap, battery, charger",
+        estUsedRetail: 0,
+        notes: "",
+        quotes: { mpb: "", keh: "", bh: "", adorama: "", ebay: "" }
+      });
+      saveState();
+      render();
+    });
+
+    document.getElementById("clearAllBtn").addEventListener("click", () => {
+      if (items.length && confirm("Remove all items?")) {
+        items = [];
+        saveState();
+        render();
+      }
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (!items.length) return showToast("No items to export.");
+      const headers = ["Model", "Category", "Condition", "Accessories", "MPB", "KEH", "B&H", "Adorama", "eBay Net", "Best Offer", "Best Buyer"];
+      const rows = items.map((it) => {
+        const b = getBestOffer(it);
+        return [it.name, it.category, it.condition, it.accessories, it.quotes.mpb || 0, it.quotes.keh || 0, it.quotes.bh || 0, it.quotes.adorama || 0, it.quotes.ebay || 0, b.val, b.label]
+          .map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",");
+      });
+      const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `gear-quotes-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    });
+
+    init();
+  </script>
+</body>
+</html>
