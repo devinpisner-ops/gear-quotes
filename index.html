@@ -310,12 +310,12 @@
           <label for="apiKeyInput">Gemini API Key <span id="keySavedBadge" class="key-badge"></span></label>
           <input type="password" id="apiKeyInput" placeholder="Paste AIzaSy... key here" autocomplete="off" />
         </div>
-        <div style="min-width:170px;">
+        <div style="min-width:190px;">
           <label for="modelSelect">Model</label>
           <select id="modelSelect">
-            <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
-            <option value="gemini-4-neon">gemini-4-neon</option>
-            <option value="gemini-3-flash">gemini-3-flash</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (Higher Reasoning)</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Fastest)</option>
           </select>
         </div>
         <div>
@@ -370,9 +370,10 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "camera_gear_comparator_v2";
+    const STORAGE_KEY = "camera_gear_comparator_v3";
     const API_KEY_STORAGE = "gemini_api_key_local";
-    const MODEL_STORAGE = "gemini_model_local";
+    const MODEL_STORAGE = "gemini_model_local_v3";
+    const validModels = ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.5-flash-lite"];
     const memoryFallback = {};
 
     function safeGet(k) {
@@ -421,7 +422,9 @@
         keySavedBadge.textContent = "Saved";
       }
       const savedModel = safeGet(MODEL_STORAGE);
-      if (savedModel) modelSelect.value = savedModel;
+      if (savedModel && validModels.includes(savedModel)) {
+        modelSelect.value = savedModel;
+      }
 
       try {
         const raw = safeGet(STORAGE_KEY);
@@ -533,7 +536,7 @@
     }
 
     async function analyzeGearWithGemini(apiKey, model, base64Image, mimeType) {
-      const endpoint = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(model)}:generateContent`;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
       const prompt = `Identify every distinct camera body, lens, cinema rig, microphone, monitor, or lighting unit visible in this photo that a photographer/videographer could sell or trade in.
 Be exact with brand, full model designation, mount type, and focal length/aperture.
 Assess visible cosmetic condition conservatively ("Like New", "Excellent", "Good", "Well Used").
@@ -574,7 +577,14 @@ List visible included accessories and note any visible scuffs or missing caps.`;
         body: JSON.stringify(payload)
       });
 
-      const data = await res.json();
+      const responseText = await res.text();
+      let data;
+      try {
+        data = JSON.parse(responseText);
+      } catch (e) {
+        throw new Error(`API returned HTTP ${res.status} (non-JSON response). Check model name or API key.`);
+      }
+
       if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
       const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!rawText) throw new Error("Empty response from Gemini.");
@@ -583,11 +593,11 @@ List visible included accessories and note any visible scuffs or missing caps.`;
 
     function getRetailerUrl(vendor, modelName) {
       const q = encodeURIComponent(modelName.trim());
-      if (vendor === "mpb") return "[https://www.mpb.com/en-us/sell-or-trade](https://www.mpb.com/en-us/sell-or-trade)";
-      if (vendor === "keh") return "[https://www.keh.com/sell](https://www.keh.com/sell)";
-      if (vendor === "bh") return "[https://www.bhphotovideo.com/find/trade-in.jsp](https://www.bhphotovideo.com/find/trade-in.jsp)";
-      if (vendor === "adorama") return "[https://www.adorama.com/sell-your-used-gear](https://www.adorama.com/sell-your-used-gear)";
-      if (vendor === "ebay") return `[https://www.ebay.com/sch/i.html?_nkw=$](https://www.ebay.com/sch/i.html?_nkw=$){q}&LH_Sold=1&LH_Complete=1`;
+      if (vendor === "mpb") return "https://www.mpb.com/en-us/sell-or-trade";
+      if (vendor === "keh") return "https://www.keh.com/sell";
+      if (vendor === "bh") return "https://www.bhphotovideo.com/find/trade-in.jsp";
+      if (vendor === "adorama") return "https://www.adorama.com/sell-your-used-gear";
+      if (vendor === "ebay") return `https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1`;
       return "#";
     }
 
