@@ -310,12 +310,12 @@
           <label for="apiKeyInput">Gemini API Key <span id="keySavedBadge" class="key-badge"></span></label>
           <input type="password" id="apiKeyInput" placeholder="Paste AIzaSy... key here" autocomplete="off" />
         </div>
-        <div style="min-width:190px;">
+        <div style="min-width:210px;">
           <label for="modelSelect">Model</label>
           <select id="modelSelect">
-            <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
-            <option value="gemini-2.5-pro">gemini-2.5-pro (Higher Reasoning)</option>
-            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Fastest)</option>
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Default)</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash (Balanced)</option>
+            <option value="gemini-3.5-pro">gemini-3.5-pro (Higher Reasoning)</option>
           </select>
         </div>
         <div>
@@ -330,7 +330,7 @@
       <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
       <input type="file" id="fileInput" accept="image/*" multiple hidden />
 
-      <div class="status-text" id="statusText">Ready. Save your Gemini API key above, then take or upload gear photos.</div>
+      <div class="status-text" id="statusText">Ready. Tap Take Photo or Upload Photos to scan gear.</div>
     </div>
 
     <div class="summary-strip">
@@ -370,10 +370,10 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "camera_gear_comparator_v3";
+    const STORAGE_KEY = "camera_gear_comparator_v4";
     const API_KEY_STORAGE = "gemini_api_key_local";
-    const MODEL_STORAGE = "gemini_model_local_v3";
-    const validModels = ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.5-flash-lite"];
+    const MODEL_STORAGE = "gemini_model_local_v4";
+    const validModels = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.5-pro"];
     const memoryFallback = {};
 
     function safeGet(k) {
@@ -427,7 +427,7 @@
       }
 
       try {
-        const raw = safeGet(STORAGE_KEY);
+        const raw = safeGet(STORAGE_KEY) || safeGet("camera_gear_comparator_v3");
         if (raw) items = JSON.parse(raw);
       } catch (e) {}
       render();
@@ -449,7 +449,7 @@
       keySavedBadge.textContent = persisted ? "Saved" : "Session Only";
       statusText.textContent = persisted
         ? "API key saved in this browser. Tap Take Photo or Upload Photos to scan gear."
-        : "API key active for this session (browser storage is restricted).";
+        : "API key active for this session.";
       showToast(persisted ? "API key saved!" : "API key active for this session!");
     });
 
